@@ -100,6 +100,14 @@ Field | Description |
 --- | --- |
 appPackage | path to the APK of the application under test |
 testPackage | path to the test APK (the androidTest one) |
+outputDirectoryPath | path to the directory where tests results will be collected |
+globalRetryLimit | attempts for retry for all tests in a run |
+testRetryLimit | attempts for retry for one test in case of fail |
+testsExecutionTimeout | max test timeout |
+reportTitle | Local HTML report title |
+reportSubtitle | Local HTML report subtitle, optional |
+nodes | array of nodes with connected devices |
+tests | identifiers of tests to be included in a test run (use 'sift config list -c config.json' to list test identifiers) |
 
 ## #3.4. Setup test nodes
 
