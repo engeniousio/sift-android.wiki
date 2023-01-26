@@ -15,12 +15,34 @@ YouTube TODO add link
 
 
 ## #3.1. Setup SDK
+1. Need to install Android Studio. Download and install from site: https://developer.android.com/studio
+2. Java 11 required. Check the Java version from the command line in Terminal - java -version. Open Terminal from Android Studio, select View > Tool Windows > Terminal. Download and install from site if the Java version < 11: https://www.java.com/en/download/
 
 
 
 ## #3.2. Setup applications builds
-
-
+### Setup build of application apk
+1. Open a project with an application which you want to test. Need to create debug apk of application and android test apk. 
+2. Debug apk must have dependency:
+In build.gradle file project level -<br/>
+`repositories {
+mavenCentral()
+maven { url "https://jitpack.io" }
+}`<br/>
+In build.gradle file app level -<br/>
+`dependencies { 
+androidTestImplementation 'com.github.engeniousio.sift-android:ondevice:1.0.0 
+}`
+3. How to add dependency - https://developer.android.com/studio/build/dependencies
+### Setup build of autotests apk
+1. All android test must rune with Rule ScreenshotOnFailureRule - `import io.engenious.sift.ondevice.ScreenshotOnFailureRule`
+2. How to add rule to android test - https://developer.android.com/training/testing/instrumented-tests/androidx-test-libraries/rules
+### Build apk files app and  autotests:
+1. Create debug apk - open Terminal -> launch command `./gradlew assembleDebug`
+2. After task done, find apk under /your_project/app/build/outputs/apk/debug/
+3. Create android test apk - open Terminal -> launch command `./gradlew assembleAndroidTest`
+4. After task done, find apk under /your_project/app/build/outputs/apk/androidTest/
+5. How to create apk from command line - https://developer.android.com/studio/build/building-cmdline
 
 ## #3.3. Setup sift node(s)
 
