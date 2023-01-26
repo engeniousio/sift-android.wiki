@@ -45,8 +45,61 @@ androidTestImplementation 'com.github.engeniousio.sift-android:ondevice:1.0.0
 5. How to create apk from command line - https://developer.android.com/studio/build/building-cmdline
 
 ## #3.3. Setup sift node(s)
+### Sift repository
+1. Open sift-android repository - https://github.com/engeniousio/sift-android branch production.
+2. Copy git URL of project, open Android Studio click - File -> New -> Project from version control -> paste URL - Clone
+### Setup build
+1. Open production branch
+2. Open Terminal -> launch command `./gradlew installDist`
+3. Now we have new file sift in your_project/runner/build/install/sift/bin/sift
+4. Need to create config.json file with run settings
+### Setup config
+1. Create JSON file - config.json. Example of setup config.json:
+```JSON5
+{
+ "appPackage": "/Users/user/projects/sift/apks/debugApk.apk",
+ "testPackage": "/Users/user/projects/sift/apks/adnroidTest.apk",
+ "outputDirectoryPath": "/Users/user/projects/sift/reports/",
+ "globalRetryLimit": 1,
+ "testRetryLimit": 1,
+ "testsExecutionTimeout": 120,
+ "reportTitle": "Title",
+ "reportSubtitle": "Report subtitle",
+ "nodes": [
+   {
+     "name": "Node-1",
+     "host": "127.0.0.1",
+     "port": 22,
+     "deploymentPath": "",
+     "UDID": {
+       "devices": ["A1NGAR1831200241"],
+       "simulators": []
+     },
+     "androidSdkPath": "/Users/user/Library/Android/sdk",
+     "environmentVariables": {},
+     "authorization": {
+       "type": "0",
+       "data": {
+         "username": "",
+         "password": null,
+         "privateKey": null,
+         "publicKey": null,
+         "passphrase": null
+       }
+     }
+   }
+ ],
+ "tests": [
+    "io.test.app/DemoTests#demoInClass"
+ ]
+}
+```
+2. Parameters of sift<br/>
 
-
+Field | Description |
+--- | --- |
+appPackage | path to the APK of the application under test |
+testPackage | path to the test APK (the androidTest one) |
 
 ## #3.4. Setup test nodes
 
