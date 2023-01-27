@@ -54,7 +54,7 @@ androidTestImplementation 'com.github.engeniousio.sift-android:ondevice:1.0.0
 3. Now we have new file sift in your_project/runner/build/install/sift/bin/sift
 4. Need to create config.json file with run settings
 ### Setup config
-1. Create JSON file - config.json. Example of setup config.json:
+Create JSON file - config.json. Example of setup config.json:
 ```JSON5
 {
  "appPackage": "/Users/user/projects/sift/apks/debugApk.apk",
@@ -94,7 +94,9 @@ androidTestImplementation 'com.github.engeniousio.sift-android:ondevice:1.0.0
  ]
 }
 ```
-2. Parameters of sift<br/>
+### Parameters of sift<br/>
+
+1. Scope of Sift<br/>
 
 Field | Description |
 --- | --- |
@@ -109,8 +111,55 @@ reportSubtitle | Local HTML report subtitle, optional |
 nodes | array of nodes with connected devices |
 tests | identifiers of tests to be included in a test run (use 'sift config list -c config.json' to list test identifiers) |
 
+2. Scope of tests<br/>
+
+Field | Description |
+--- | --- |
+io.test.app | Package classes with android tests |
+/DemoTests | Class name with tests |
+#demoInClass | Test name in Class |
+\*/\* | All tests from apk |
+io.test.app/* | All tests from Classes in Package |
+io.test.app/DemoTests#* | All tests from one Class |
+
+3. Scope of nodes(devices/emulators)<br/>
+
+Field | Description |
+--- | --- |
+name | Package classes with android tests |
+host | Class name with tests |
+port | Test name in Class |
+deploymentPath | All tests from apk |
+UDID | All tests from Classes in Package |
+androidSdkPath | All tests from one Class |
+environmentVariables | additional JUnitRunner parameters passed to tests https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner |
+authorization | authorization used for connecting Orchestrator to nodes(Optional in local mode) |
+
+4. Scope of authorization(Optional in local mode)<br/>
+
+Field | Description |
+--- | --- |
+type | Type of network authorization with node. This is enum can have this options: <br/>'0' - PrivateKey, <br/>'1' - PrivateKeyComplex(not implemented yet), <br/>'2' - Password(not implemented yet), <br/>'3' - Agent(not implemented yet) |
+data | Data of authorization(Path to SSH path to SSH key/certificate, SSH password, SSH passphrase, name of device(user)) |
+
 ## #3.4. Setup test nodes
 
+To run SIFT, you need at least one connected device or emulator. All devices or emulators that you enter in the config file(serial ids) must be online.
+
+### How to add emulator to SDK
+To add and run Android Virtual Device (AVD) in Android Studio - 
+https://developer.android.com/studio/run/managing-avds
+
+### How to add device to SDK
+To connect real devices to Android Studio - https://developer.android.com/studio/run/device
+
+Collect and set device/emulator ids - From AndroidStudio Terminal run command `./gradlew adb devices`.
+
+### For remote nodes you need to set up SSH key:
+1. Username: Name of machine. For Mac /Users/user_name/ where user_name is machine username.
+1. Path to private key: Your SIFT machine is going to connect to node via ssh. Please provide the absolute path on the SIFT machine to a valid ssh private key which will be used for establishing a connection. By default it's located in /Users/user_name/.ssh/id_rsa where user_name is your machine username.
+1. Check SSH exist - https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys
+1. Generate SSH if need - https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
 
 
 # #4. Workflow
@@ -123,8 +172,36 @@ Please check that all Pre-requirements (#3) are done
 
 ## #4.2. Run of tests
 
+SIFT can run two commands in local mode:
+
+### Print all tests from the test APK
+1. Run command from Terminal: `sift config list -c config.json`
+1. To call commands, you need to enter the full path to sift file and to config file from where now. E.g. if you in your_project folder runner/build/install/sift/bin/sift config run -c configs_folder/config.json
+1. Result - list of tests names in logs. Result will be e.g.:
+io.package.app.screentests/SomeTestsClass#testName1 io.package.app.screentests/SomeTestsClass#testName2
+
+
+### Run tests
+1. Run command from Terminal: `sift config run -c config.json`
+1. To call commands, you need to enter the full path to sift file and to config file from where now. E.g. if you in your_project folder runner/build/install/sift/bin/sift config run -c configs_folder/config.json
+1. Results will be collected in outputDirectoryPath from config file
+
 
 ## #4.3. Test results
+
+Results of tests run will be collected in outputDirectoryPath from the config file of Sift.
+
+Field | Description |
+--- | --- |
+geometryStrategy | Information about device/emulator. |
+html | Index.html - report with results of tests, logs and screenshots of failed tests. Open this file from the browser. |
+logcat | Logs from device/emulator of test run |
+logcat_json | Logs from device/emulator of test run in json |
+screenrecord | Video of tests run |
+screenshots | Screenshots from failed tests |
+summary | Full run info in json |
+tests | xml files from everyone test(device, logs, result) |
+
 
 
 
