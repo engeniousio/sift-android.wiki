@@ -96,7 +96,7 @@ Create JSON file - config.json. Example of setup config.json:
 ```
 ### Parameters of sift<br/>
 
-1. Scope of Sift<br/>
+#### 1. Scope of Sift<br/>
 
 Field | Description |
 --- | --- |
@@ -111,7 +111,7 @@ reportSubtitle | Local HTML report subtitle, optional |
 nodes | array of nodes with connected devices |
 tests | identifiers of tests to be included in a test run (use 'sift config list -c config.json' to list test identifiers) |
 
-2. Scope of tests<br/>
+#### 2. Scope of tests<br/>
 
 Field | Description |
 --- | --- |
@@ -122,7 +122,7 @@ io.test.app | Package classes with android tests |
 io.test.app/* | All tests from Classes in Package |
 io.test.app/DemoTests#* | All tests from one Class |
 
-3. Scope of nodes(devices/emulators)<br/>
+#### 3. Scope of nodes(devices/emulators)<br/>
 
 Field | Description |
 --- | --- |
@@ -135,7 +135,7 @@ androidSdkPath | All tests from one Class |
 environmentVariables | additional JUnitRunner parameters passed to tests https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner |
 authorization | authorization used for connecting Orchestrator to nodes(Optional in local mode) |
 
-4. Scope of authorization(Optional in local mode)<br/>
+#### 4. Scope of authorization(Optional in local mode)<br/>
 
 Field | Description |
 --- | --- |
