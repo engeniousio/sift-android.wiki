@@ -1,8 +1,9 @@
 
 # #1. Environment
 
-1. Local PC of SDET
-1. Linux/Windows, Android Studio
+1. Jenkins environment
+1. AWS EC2 nodes
+1. Firebase
 1. Android emulators and devices
 
 
