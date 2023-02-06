@@ -13,20 +13,36 @@ YouTube TODO add link
 
 # #3. Pre-requirements
 
+## #3.1. CI/CD pipeline setup
 
-## #3.1. Setup SDK
-
-
-## #3.2. Setup applications builds
+### #3.1.1. Data storage
 
 
-## #3.3. Setup sift node(s)
+### #3.1.2. Links for documentation
 
 
+### #3.1.3. General CI/CD setup
 
-## #3.4. Setup test nodes
+
+### #3.1.4. Triggers
 
 
+### #3.1.5. Common scheme of pipeline
+
+
+## #3.2. Applications builds in pipeline
+
+
+## #3.3. Sift nodes in pipeline
+
+
+## #3.4. Test nodes and runs in pipeline
+
+
+## #3.5. Deployment in pipeline
+
+
+## #3.6. Report artifacts in pipeline
 
 
 # #4. Workflow
