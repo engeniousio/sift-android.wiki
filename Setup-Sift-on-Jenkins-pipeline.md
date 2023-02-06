@@ -229,18 +229,36 @@ post {
 ```
 
 
-# #4. Workflow
+## #5.2. Workflow
 
 
-## #4.1. Environment readiness
+### #5.2.1. Environment readiness
 
-Please check that all Pre-requirements (#3) are done
-
-
-## #4.2. Run of tests
+Please check that all Pre-requirements (#5.1) are done
 
 
-## #4.3. Test results
+### #5.2.2. Run of tests
+
+Run options: 
+* Build will be triggered by schedule after new changes in repository
+* Start build manually with “parameterized build” option
+![Manually build](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.2.2.%20Run%20of%20tests_1.png)
+
+Running process:
+![Running process](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.2.2.%20Run%20of%20tests_2.png)
+
+
+### #5.2.3. Test results
+
+To get test results need to click to finished or failed build and go to build Artifacts link:
+
+Builds list:
+![Builds list](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.2.3.%20Test%20results_1.png)
+
+Artifacts link:
+![Artifacts link](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.2.3.%20Test%20results_2.png)
+
+After opening it in the browser or upload zip archive with all files and open them locally.
 
 
 
