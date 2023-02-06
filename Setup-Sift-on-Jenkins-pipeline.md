@@ -30,14 +30,14 @@ https://plugins.jenkins.io/docker-workflow/
 #### #5.1.1.3. General CI/CD setup
 
 * general section setup:
-![Jenkins General setup](https://drive.google.com/file/d/1QZ0r4f-2oEjQOH4kAvhxUCnIQua43wlI/view?usp=share_link)
+![Jenkins General setup](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.1.1.3%20General%20CI:CD%20setup_1.png)
 * parameterized build is optional parameter in current pipeline it used for change git branch
-![Jenkins General setup](https://drive.google.com/file/d/1Ia9FqF-9M6X4ADMUuVBuYXobVZriZY2w/view?usp=share_link)
+![Jenkins General setup](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.1.1.3%20General%20CI:CD%20setup_2.png)
 
 #### #5.1.1.4. Triggers
 
 * Build triggers setup:
-![Jenkins Triggers setup](img url)
+![Jenkins Triggers setup](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.1.1.4.%20Triggers.png)
 * SCM is scheduler with parameters used for scan git repository changes
 
 #### #5.1.1.5. Common scheme of pipeline
@@ -45,7 +45,7 @@ https://plugins.jenkins.io/docker-workflow/
 Pipeline build makes in docker image: https://hub.docker.com/layers/circleci/android/api-30-node/images/sha256-72b42617e2d6fc7d263c66a5611f3a45c83d40f09f5ee9d2ba54cc0239bfacec?context=explore
 
 Pipeline has 6 stages: 
-
+![Jenkins Pipeline stages](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.1.1.5.%20Common%20scheme%20of%20pipeline.png)
 
 1. Checkout: get data from app and sift repositories. [#5.1.2.1. Checkout](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#5121-checkout)
 1. Build App: build app apk and test appl. [#5.1.2.2. Build App](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#5122-build-app)
