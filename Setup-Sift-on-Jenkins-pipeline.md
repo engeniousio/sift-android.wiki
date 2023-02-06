@@ -1,13 +1,56 @@
-# #5. CI/CD + Sift node(s)
 
-## #5.1. Pre-requirements
+# #1. Environment
 
-### #5.1.1. CI/CD pipeline setup
+1. Local PC of SDET
+1. Linux/Windows, Android Studio
+1. Android emulators and devices
 
-#### #5.1.1.1. Data storage
-1. All github repositories with
-* Application(s)
-* Sift
-2. Create separate github user for Jenkins if needed for each repository
-* Github guide https://docs.github.com/en/get-started/signing-up-for-github/signing-up-for-a-new-github-account
-* Git repository and Jenkins job guide https://www.thegeekstuff.com/2016/10/jenkins-git-setup/ 
+
+# #2. Links
+
+YouTube TODO add link
+
+
+# #3. Pre-requirements
+
+
+## #3.1. Setup SDK
+
+
+## #3.2. Setup applications builds
+
+
+## #3.3. Setup sift node(s)
+
+
+
+## #3.4. Setup test nodes
+
+
+
+
+# #4. Workflow
+
+
+## #4.1. Environment readiness
+
+Please check that all Pre-requirements (#3) are done
+
+
+## #4.2. Run of tests
+
+
+## #4.3. Test results
+
+
+
+
+
+
+
+
+
+
+
+
+
