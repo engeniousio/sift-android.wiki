@@ -51,7 +51,7 @@ Pipeline has 6 stages:
 1. Build Sift: build sift utility.  [#5.1.3 Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#513-sift-nodes-in-pipeline)
 1. Test: run tests with genymotion emulators. [#5.1.4. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#514-test-nodes-and-runs-in-pipeline)
 1. Publish: send build result to firebase. [#5.1.5. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#515-deployment-in-pipeline)
-1. Post Actions: add test report to jenkins. [#5.1.6. Android]()
+1. Post Actions: add test report to jenkins. [#5.1.6. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#516-report-artifacts-in-pipeline)
 
 Pipeline code https://docs.google.com/document/d/10eYb_ra8cLm1R2mOIsEPnzuoJk014AmTUNwGmy6G8i8/edit?usp=sharing
 
