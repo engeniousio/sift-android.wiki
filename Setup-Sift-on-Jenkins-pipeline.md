@@ -33,9 +33,27 @@ https://plugins.jenkins.io/docker-workflow/
 ![Jenkins General setup](img url)
 * parameterized build is optional parameter in current pipeline it used for change git branch
 
+#### #5.1.1.4. Triggers
+
+* Build triggers setup:
+![Jenkins Triggers setup](img url)
+* SCM is scheduler with parameters used for scan git repository changes
+
+#### #5.1.1.5. Common scheme of pipeline
+
+Pipeline build makes in docker image: https://hub.docker.com/layers/circleci/android/api-30-node/images/sha256-72b42617e2d6fc7d263c66a5611f3a45c83d40f09f5ee9d2ba54cc0239bfacec?context=explore
+
+Pipeline has 6 stages: 
 
 
-### #3.1.5. Common scheme of pipeline
+Checkout: get data from app and sift repositories. [#5.1.2.1.1 Checkout](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.hnna2vtjluaq)
+Build App: build app apk and test appl. [#5.1.2.1.2 Build App](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.y7orn8lzx75q)
+Build Sift: build sift utility.  [#5.1.3.1. Android](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.xms104osi2v9)
+Test: run tests with genymotion emulators. [#5.1.4.1. Android](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.klrzxdlt9wb)
+Publish: send build result to firebase. [#5.1.5.1. Android](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.13bddvenwpbe)
+Post Actions: add test report to jenkins. [#5.1.6.1. Android](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.cyyie990670g)
+
+Pipeline code https://docs.google.com/document/d/10eYb_ra8cLm1R2mOIsEPnzuoJk014AmTUNwGmy6G8i8/edit?usp=sharing
 
 
 ## #3.2. Applications builds in pipeline
