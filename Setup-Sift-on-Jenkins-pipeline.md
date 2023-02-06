@@ -27,7 +27,7 @@ https://plugins.jenkins.io/docker-workflow/
 1. Create empty Jenkins pipeline. guide:[ https://www.jenkins.io/doc/book/pipeline/getting-started/](https://www.jenkins.io/doc/book/pipeline/getting-started/)
 1. Go to pipeline settings
 
-#### #5.1.1.3 General CI/CD setup
+#### #5.1.1.3. General CI/CD setup
 
 * general section setup:
 ![Jenkins General setup](img url)
@@ -46,9 +46,9 @@ Pipeline build makes in docker image: https://hub.docker.com/layers/circleci/and
 Pipeline has 6 stages: 
 
 
-1. Checkout: get data from app and sift repositories. [#5.1.2.1 Checkout](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#5121-checkout)
-1. Build App: build app apk and test appl. [#5.1.2.1.2 Build App](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#5122-build-app)
-1. Build Sift: build sift utility.  [#5.1.3.1. Android]()
+1. Checkout: get data from app and sift repositories. [#5.1.2.1. Checkout](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#5121-checkout)
+1. Build App: build app apk and test appl. [#5.1.2.2. Build App](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#5122-build-app)
+1. Build Sift: build sift utility.  [#5.1.3 Android]()
 1. Test: run tests with genymotion emulators. [#5.1.4.1. Android]()
 1. Publish: send build result to firebase. [#5.1.5.1. Android]()
 1. Post Actions: add test report to jenkins. [#5.1.6.1. Android]()
@@ -59,7 +59,7 @@ Pipeline code https://docs.google.com/document/d/10eYb_ra8cLm1R2mOIsEPnzuoJk014A
 ### #5.1.2. Applications builds in pipeline
 
 
-#### #5.1.2.1 Checkout
+#### #5.1.2.1. Checkout
 
 Get app repository and sift repository source code:
 * Credentials guide: https://www.jenkins.io/doc/book/using/using-credentials/
@@ -97,7 +97,7 @@ Get app repository and sift repository source code:
 ```
 
 
-#### #5.1.2.2 Build App
+#### #5.1.2.2. Build App
 
 Build main app apk and test app apk. They signed with app key.
 * Credentials guide: https://www.jenkins.io/doc/book/using/using-credentials/
@@ -121,10 +121,52 @@ Build main app apk and test app apk. They signed with app key.
 
 
 
-## #3.5. Deployment in pipeline
+### #5.1.3. Sift nodes in pipeline
+
+Build android sift to separate folder:
+
+```
+stage('Build Sift') {
+      steps {
+        timeout(time: 30, unit: 'MINUTES') {
+            script {
+                sh '''      
+                    cd sift-android
+                    ./gradlew installDist
+                    cd ..
+                '''
+            }
+        }
+      }
+    }
+```
 
 
-## #3.6. Report artifacts in pipeline
+### #5.1.4. Test nodes and runs in pipeline
+
+Setup nodes
+
+Genymotion: 
+AWS setup guide: https://docs.genymotion.com/paas/02_Getting_Started/021_AWS/
+
+
+Setup pipeline
+
+Connect genymotion emulators to docker image.Run sift and app tests.
+Ip addresses with port in adb connect used as device ids in sift config.
+
+```
+ stage('Test') {
+      steps {
+        timeout(time: 120, unit: 'MINUTES') {
+            script {
+                sh "adb connect 172.31.22.113"   
+                sh "adb connect 172.31.18.239"   
+                sh "./sift-android/runner/build/install/sift/bin/sift config run -c sift/config.json"   
+            }
+        }
+      }
+```
 
 
 # #4. Workflow
