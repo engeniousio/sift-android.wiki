@@ -46,23 +46,79 @@ Pipeline build makes in docker image: https://hub.docker.com/layers/circleci/and
 Pipeline has 6 stages: 
 
 
-Checkout: get data from app and sift repositories. [#5.1.2.1.1 Checkout](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.hnna2vtjluaq)
-Build App: build app apk and test appl. [#5.1.2.1.2 Build App](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.y7orn8lzx75q)
-Build Sift: build sift utility.  [#5.1.3.1. Android](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.xms104osi2v9)
-Test: run tests with genymotion emulators. [#5.1.4.1. Android](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.klrzxdlt9wb)
-Publish: send build result to firebase. [#5.1.5.1. Android](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.13bddvenwpbe)
-Post Actions: add test report to jenkins. [#5.1.6.1. Android](https://docs.google.com/document/d/1icsA9TksXRSeRzQkCasbct9XulfCytFlUVN649uvD0g/edit#heading=h.cyyie990670g)
+1. Checkout: get data from app and sift repositories. [#5.1.2.1 Checkout](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline/_edit#5121-checkout)
+1. Build App: build app apk and test appl. [#5.1.2.1.2 Build App](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline/_edit#5122-build-app)
+1. Build Sift: build sift utility.  [#5.1.3.1. Android]()
+1. Test: run tests with genymotion emulators. [#5.1.4.1. Android]()
+1. Publish: send build result to firebase. [#5.1.5.1. Android]()
+1. Post Actions: add test report to jenkins. [#5.1.6.1. Android]()
 
 Pipeline code https://docs.google.com/document/d/10eYb_ra8cLm1R2mOIsEPnzuoJk014AmTUNwGmy6G8i8/edit?usp=sharing
 
 
-## #3.2. Applications builds in pipeline
+### #5.1.2. Applications builds in pipeline
 
 
-## #3.3. Sift nodes in pipeline
+#### #5.1.2.1 Checkout
+
+Get app repository and sift repository source code:
+* Credentials guide: https://www.jenkins.io/doc/book/using/using-credentials/
+
+```
+   stage('Checkout') {
+      steps {
+        checkout([
+            $class: 'GitSCM',
+            branches: [
+                [name: params.commitId]
+            ], 
+            doGenerateSubmoduleConfigurations: false, extensions: [], 
+            submoduleCfg: [], 
+            userRemoteConfigs:
+            [
+                [credentialsId: 'f6dbea2c-d1e0-42a7-80de-227db9a69f23', url: 'https://github.com/engeniousio/fitness-android.git']
+            ]
+        ])
+        checkout([
+            $class: 'GitSCM', 
+            branches: [
+                [name: 'origin/master']
+            ], 
+            doGenerateSubmoduleConfigurations: false, extensions: [], 
+            submoduleCfg: [], 
+            extensions: [[$class: 'RelativeTargetDirectory', relativeTargetDir: 'sift-android']],
+            userRemoteConfigs: 
+            [
+                [credentialsId: 'f6dbea2c-d1e0-42a7-80de-227db9a69f23', url: 'https://github.com/engeniousio/sift-android.git']
+            ]
+        ])
+      }
+    }
+```
 
 
-## #3.4. Test nodes and runs in pipeline
+#### #5.1.2.2 Build App
+
+Build main app apk and test app apk. They signed with app key.
+* Credentials guide: https://www.jenkins.io/doc/book/using/using-credentials/
+
+```
+ stage('Build App') {
+        steps {
+            timeout(time: 30, unit: 'MINUTES') {
+              withCredentials([
+                file(credentialsId: 'SHAPELY_APP_DEV_KEY_STORE', variable: 'debugkeystore')]) {
+                    sh "cp \$debugkeystore ~/.android/debug.keystore"
+                    script {
+                        sh "./gradlew assembleDebug"
+                        sh "./gradlew assembleAndroidTest"
+                    }
+                }
+            }
+        }
+    }
+```
+
 
 
 ## #3.5. Deployment in pipeline
