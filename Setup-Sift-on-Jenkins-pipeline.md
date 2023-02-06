@@ -30,8 +30,9 @@ https://plugins.jenkins.io/docker-workflow/
 #### #5.1.1.3. General CI/CD setup
 
 * general section setup:
-![Jenkins General setup](img url)
+![Jenkins General setup](https://drive.google.com/file/d/1QZ0r4f-2oEjQOH4kAvhxUCnIQua43wlI/view?usp=share_link)
 * parameterized build is optional parameter in current pipeline it used for change git branch
+![Jenkins General setup](https://drive.google.com/file/d/1Ia9FqF-9M6X4ADMUuVBuYXobVZriZY2w/view?usp=share_link)
 
 #### #5.1.1.4. Triggers
 
