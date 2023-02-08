@@ -1,14 +1,14 @@
 
 # #1. Environment
 
-1. Local PC of SDET
-1. Linux/Windows, Android Studio
+1. Local PC of SDET (Mac/Linux/Windows)
+1. Android Studio
 1. Android emulators and devices
 
 
-# #2. Links
+# #2. Youtube Config Instructions
 
-YouTube TODO add link
+https://www.youtube.com/playlist?list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw 
 
 
 # #3. Pre-requirements
