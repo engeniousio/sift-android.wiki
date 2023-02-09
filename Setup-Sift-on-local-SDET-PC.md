@@ -1,9 +1,9 @@
 
 # #1. Environment
 
-1. Local PC of SDET (Mac/Linux/Windows)
+1. Mac/Linux/Windows PC
 1. Android Studio
-1. Android emulators and devices
+1. Android emulator and/or physical device
 
 
 # #2. Youtube Config Instructions
@@ -14,13 +14,12 @@ https://www.youtube.com/playlist?list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw
 # #3. Pre-requirements
 
 
-## #3.1. Setup SDK
-1. Need to install Android Studio. Download and install from site: https://developer.android.com/studio
-2. Java 11 required. Check the Java version from the command line in Terminal - java -version. Open Terminal from Android Studio, select View > Tool Windows > Terminal. Download and install from site if the Java version < 11: https://www.java.com/en/download/
+## #3.1. Setup Android Studio and SDK
+Need to install Android Studio. Download and install: https://developer.android.com/studio
 
 
 
-## #3.2. Setup applications builds
+## #3.2. Build Android app under test ( in case if you need instructions) 
 ### Setup build of application apk
 1. Open a project with an application which you want to test. Need to create debug apk of application and android test apk. 
 2. Debug apk must have dependency:
@@ -46,13 +45,13 @@ androidTestImplementation 'com.github.engeniousio.sift-android:ondevice:1.0.0
 
 ## #3.3. Setup sift node(s)
 ### Sift repository
-1. Open sift-android repository - https://github.com/engeniousio/sift-android branch production.
-2. Copy git URL of project, open Android Studio click - File -> New -> Project from version control -> paste URL - Clone
+1. Copy the sift-android repository URL - https://github.com/engeniousio/sift-android
+2. Copy git URL of the project, open Android Studio click - File -> New -> Project from version control -> paste URL - Clone
 ### Setup build
-1. Open production branch
+1. Make sure you point to "production" default branch
 2. Open Terminal -> launch command `./gradlew installDist`
-3. Now we have new file sift in your_project/runner/build/install/sift/bin/sift
-4. Need to create config.json file with run settings
+3. Now you should have a new file sift in your_project/runner/build/install/sift/bin/sift
+4. Please copy setup config from bellow to config.json file
 ### Setup config
 Create JSON file - config.json. Example of setup config.json:
 ```JSON5
@@ -167,10 +166,10 @@ Collect and set device/emulator ids - From AndroidStudio Terminal run command `.
 
 ## #4.1. Environment readiness
 
-Please check that all Pre-requirements (#3) are done
+Please check that all Pre-requirements (#3) are met
 
 
-## #4.2. Run of tests
+## #4.2. How to run tests
 
 SIFT can run two commands in local mode:
 
