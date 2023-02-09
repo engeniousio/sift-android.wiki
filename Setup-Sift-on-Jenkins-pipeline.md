@@ -1,14 +1,24 @@
 
-# #5. CI/CD + Sift node(s)
 
 
-## #5.1. Pre-requirements
+# #1. Environment
+
+1. Jenkins environment
+1. AWS EC2 nodes
+1. Android, Android Studio
+1. Genymotion simulators
+
+# #2. Youtube Config Instructions
 
 
-### #5.1.1. CI/CD pipeline setup
+
+# #3. Pre-requirements
 
 
-#### #5.1.1.1. Data storage
+## #3.1. CI/CD pipeline setup
+
+
+### #3.1.1. Data storage
 
 1. All github repositories with
 * Application(s)
@@ -17,7 +27,7 @@
 * Github guide https://docs.github.com/en/get-started/signing-up-for-github/signing-up-for-a-new-github-account
 * Git repository and Jenkins job guide https://www.thegeekstuff.com/2016/10/jenkins-git-setup/ 
 
-#### #5.1.1.2. Links for documentation
+### #3.1.2. Links for documentation
 
 1. Create AWS ec2 instance with Jenkins:[ https://devopsarticle.com/how-to-install-jenkins-on-aws-ec2-ubuntu-20-04/](https://devopsarticle.com/how-to-install-jenkins-on-aws-ec2-ubuntu-20-04/)
 1. Install «git» plugin for manipulations with git in pipeline:https://plugins.jenkins.io/git/ 
@@ -27,20 +37,20 @@ https://plugins.jenkins.io/docker-workflow/
 1. Create empty Jenkins pipeline. guide:[ https://www.jenkins.io/doc/book/pipeline/getting-started/](https://www.jenkins.io/doc/book/pipeline/getting-started/)
 1. Go to pipeline settings
 
-#### #5.1.1.3. General CI/CD setup
+### #3.1.3. General CI/CD setup
 
 * general section setup:
 ![Jenkins General setup](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.1.1.3%20General%20CI:CD%20setup_1.png)
 * parameterized build is optional parameter in current pipeline it used for change git branch
 ![Jenkins General setup](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.1.1.3%20General%20CI:CD%20setup_2.png)
 
-#### #5.1.1.4. Triggers
+### #3.1.4. Triggers
 
 * Build triggers setup:
 ![Jenkins Triggers setup](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.1.1.4.%20Triggers.png)
 * SCM is scheduler with parameters used for scan git repository changes
 
-#### #5.1.1.5. Common scheme of pipeline
+### #3.1.5. Common scheme of pipeline
 
 Pipeline build makes in docker image: https://hub.docker.com/layers/circleci/android/api-30-node/images/sha256-72b42617e2d6fc7d263c66a5611f3a45c83d40f09f5ee9d2ba54cc0239bfacec?context=explore
 
@@ -57,10 +67,10 @@ Pipeline has 6 stages:
 Pipeline code https://docs.google.com/document/d/10eYb_ra8cLm1R2mOIsEPnzuoJk014AmTUNwGmy6G8i8/edit?usp=sharing
 
 
-### #5.1.2. Applications builds in pipeline
+## #3.2. Applications builds in pipeline
 
 
-#### #5.1.2.1. Checkout
+### #3.2.1. Checkout
 
 Get app repository and sift repository source code:
 * Credentials guide: https://www.jenkins.io/doc/book/using/using-credentials/
@@ -98,7 +108,7 @@ Get app repository and sift repository source code:
 ```
 
 
-#### #5.1.2.2. Build App
+### #3.2.2. Build App
 
 Build main app apk and test app apk. They signed with app key.
 * Credentials guide: https://www.jenkins.io/doc/book/using/using-credentials/
@@ -122,7 +132,7 @@ Build main app apk and test app apk. They signed with app key.
 
 
 
-### #5.1.3. Sift nodes in pipeline
+## #3.3. Sift nodes in pipeline
 
 Build android sift to separate folder:
 
@@ -143,7 +153,7 @@ stage('Build Sift') {
 ```
 
 
-### #5.1.4. Test nodes and runs in pipeline
+## #3.4. Test nodes and runs in pipeline
 
 Setup nodes
 
@@ -169,7 +179,7 @@ Connect genymotion emulators to docker image.Run sift and app tests.
       }
 ```
 
-### #5.1.5. Deployment in pipeline
+## #3.5. Deployment in pipeline
 
 Setup nodes
 
@@ -204,7 +214,7 @@ stage('Publish') {
 ```
 
 
-### #5.1.6. Report artifacts in pipeline
+## #3.6. Report artifacts in pipeline
 
 Save tests run report to jenkins as artifact.
 Jenkins artifact guide: https://www.jenkins.io/doc/pipeline/tour/tests-and-artifacts/
@@ -229,15 +239,15 @@ post {
 ```
 
 
-## #5.2. Workflow
+# #4. Workflow
 
 
-### #5.2.1. Environment readiness
+## #4.1. Environment readiness
 
-Please check that all Pre-requirements (#5.1) are done
+Please check that all Pre-requirements (#3) are done
 
 
-### #5.2.2. Run of tests
+## #4.2. Run of tests
 
 Run options: 
 * Build will be triggered by schedule after new changes in repository
@@ -248,7 +258,7 @@ Running process:
 ![Running process](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.2.2.%20Run%20of%20tests_2.png)
 
 
-### #5.2.3. Test results
+## #4.3. Test results
 
 To get test results need to click to finished or failed build and go to build Artifacts link:
 
