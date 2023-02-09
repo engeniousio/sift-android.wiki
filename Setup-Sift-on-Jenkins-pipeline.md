@@ -11,6 +11,7 @@
 
 # #2. Youtube Config Instructions
 
+https://www.youtube.com/playlist?list=PL0NKQzzeSJhZk3c9t5YH_b6d3q2NRqszY 
 
 
 # #3. Pre-requirements
