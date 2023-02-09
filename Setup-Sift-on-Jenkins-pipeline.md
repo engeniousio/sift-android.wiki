@@ -7,6 +7,7 @@
 1. AWS EC2 nodes
 1. Android, Android Studio
 1. Genymotion simulators
+1. Firebase Distribution
 
 # #2. Youtube Config Instructions
 
@@ -59,10 +60,10 @@ Pipeline has 6 stages:
 
 1. Checkout: get data from app and sift repositories. [#3.2.1. Checkout](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#321-checkout)
 1. Build App: build app apk and test appl. [#3.2.2. Build App](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#322-build-app)
-1. Build Sift: build sift utility.  [#3.3 Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#33-sift-nodes-in-pipeline)
-1. Test: run tests with genymotion emulators. [#3.4. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#34-test-nodes-and-runs-in-pipeline)
-1. Publish: send build result to firebase. [#3.5. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#35-deployment-in-pipeline)
-1. Post Actions: add test report to jenkins. [#3.6. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#36-report-artifacts-in-pipeline)
+1. Build Sift: build sift utility.  [#3.3 Sift nodes in pipeline](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#33-sift-nodes-in-pipeline)
+1. Test: run tests with genymotion emulators. [#3.4. Test nodes and runs in pipeline](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#34-test-nodes-and-runs-in-pipeline)
+1. Publish: send build result to firebase. [#3.5. Deployment in pipeline](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#35-deployment-in-pipeline)
+1. Post Actions: add test report to jenkins. [#3.6. Report artifacts in pipeline](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#36-report-artifacts-in-pipeline)
 
 Pipeline code https://docs.google.com/document/d/10eYb_ra8cLm1R2mOIsEPnzuoJk014AmTUNwGmy6G8i8/edit?usp=sharing
 
