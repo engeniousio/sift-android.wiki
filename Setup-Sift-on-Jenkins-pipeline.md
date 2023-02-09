@@ -57,12 +57,12 @@ Pipeline build makes in docker image: https://hub.docker.com/layers/circleci/and
 Pipeline has 6 stages: 
 ![Jenkins Pipeline stages](https://github.com/engeniousio/sift-android/blob/production/wiki-images/%235.1.1.5.%20Common%20scheme%20of%20pipeline.png)
 
-1. Checkout: get data from app and sift repositories. [#5.1.2.1. Checkout](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#5121-checkout)
-1. Build App: build app apk and test appl. [#5.1.2.2. Build App](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#5122-build-app)
-1. Build Sift: build sift utility.  [#5.1.3 Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#513-sift-nodes-in-pipeline)
-1. Test: run tests with genymotion emulators. [#5.1.4. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#514-test-nodes-and-runs-in-pipeline)
-1. Publish: send build result to firebase. [#5.1.5. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#515-deployment-in-pipeline)
-1. Post Actions: add test report to jenkins. [#5.1.6. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#516-report-artifacts-in-pipeline)
+1. Checkout: get data from app and sift repositories. [#3.2.1. Checkout](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#321-checkout)
+1. Build App: build app apk and test appl. [#3.2.2. Build App](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#322-build-app)
+1. Build Sift: build sift utility.  [#3.3 Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#33-sift-nodes-in-pipeline)
+1. Test: run tests with genymotion emulators. [#3.4. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#34-test-nodes-and-runs-in-pipeline)
+1. Publish: send build result to firebase. [#3.5. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#35-deployment-in-pipeline)
+1. Post Actions: add test report to jenkins. [#3.6. Android](https://github.com/engeniousio/sift-android/wiki/Setup-Sift-on-Jenkins-pipeline#36-report-artifacts-in-pipeline)
 
 Pipeline code https://docs.google.com/document/d/10eYb_ra8cLm1R2mOIsEPnzuoJk014AmTUNwGmy6G8i8/edit?usp=sharing
 
