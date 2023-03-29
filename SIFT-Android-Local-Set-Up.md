@@ -146,7 +146,7 @@ testsExecutionTimeout | max test timeout |
 reportTitle | Local HTML report title |
 reportSubtitle | Local HTML report subtitle, optional |
 nodes | array of nodes with connected devices |
-tests | identifiers of tests to be included in a test run. Example - `"io.test.app/TestsClass#testNameInClass"` (We can use the command **`sift config list -c config.json`** to list test identifiers, describe in #4.2) |
+tests | identifiers of tests to be included in a test run. Example - `"io.test.app/TestsClass#testNameInClass"` (We can use the command **`sift config list -c config.json`** to list test identifiers, describe in [Print all tests from the test APK](https://github.com/engeniousio/sift-android/wiki/SIFT-Android-Local-Set-Up#print-all-tests-from-the-test-apk)) |
 
 ### **2. Scope of tests**
 
