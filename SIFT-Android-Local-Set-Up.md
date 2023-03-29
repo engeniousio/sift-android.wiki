@@ -1,58 +1,92 @@
+# **Getting started**
 
-# #1. Environment
+Start by visiting [**Build Android app under test**](https://www.google.com) to learn how to integrate SIFT into your project:
+* Setup build of application apk
+* Setup build of autotests apk
+* Build apk files app and autotests
+* Setup SIFT node(s)
+* Setup SIFT repository
+* Setup the build
+* Setup the config
+* Parameters of SIFT
+* Setup test nodes
+* How to add an emulator to SDK
+* How to add the device to SDK
+* How to set up SSH key
 
-1. Mac/Linux/Windows PC
-1. Android Studio
-1. Android emulator and/or physical device
+Then find out how to [run the tests](https://www.google.com).
+
+Collect the tests run results by visiting [View Results](https://www.google.com) section.
+
+For more help and examples, watch [video tutorials](https://www.google.com).
 
 
-# #2. Youtube Config Instructions
+## Environment
 
-https://www.youtube.com/playlist?list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw 
+SIFT is a native solution, which means you use the same tech stack as you do while creating your app. 
+
+Programing language - Kotlin.
+
+Development environment - Mac/Linux/Windows PC, Android Studio, Android emulator and/or physical device.
+
+Tip
+
+In case you’re missing Android Studio, SDK, go to https://developer.android.com/studio
 
 
-# #3. Pre-requirements
+# [**Build Android app under test**](https://www.youtube.com/watch?v=H7Ol4Uwvux8&list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw&index=2)
 
 
-## #3.1. Setup Android Studio and SDK
-Need to install Android Studio. Download and install: https://developer.android.com/studio
-
-
-
-## #3.2. Build Android app under test ( in case if you need instructions) 
-### Setup build of application apk
-1. Open a project with an application which you want to test. Need to create debug apk of application and android test apk. 
+## **Setup build of application apk**
+1. Open a project with an application you want to test. You will need to create debug apk of the application and an android test apk.
 2. Debug apk must have dependency:
-In build.gradle file project level -<br/>
+In **build.gradle** file project level -<br/>
 `repositories {
 mavenCentral()
 maven { url "https://jitpack.io" }
 }`<br/>
-In build.gradle file app level -<br/>
+In **build.gradle** file app level -<br/>
 `dependencies { 
 androidTestImplementation 'com.github.engeniousio.sift-android:ondevice:1.0.0 
 }`
-3. How to add dependency - https://developer.android.com/studio/build/dependencies
-### Setup build of autotests apk
-1. All android test must rune with Rule ScreenshotOnFailureRule - `import io.engenious.sift.ondevice.ScreenshotOnFailureRule`
-2. How to add rule to android test - https://developer.android.com/training/testing/instrumented-tests/androidx-test-libraries/rules
-### Build apk files app and  autotests:
-1. Create debug apk - open Terminal -> launch command `./gradlew assembleDebug`
-2. After task done, find apk under /your_project/app/build/outputs/apk/debug/
-3. Create android test apk - open Terminal -> launch command `./gradlew assembleAndroidTest`
-4. After task done, find apk under /your_project/app/build/outputs/apk/androidTest/
-5. How to create apk from command line - https://developer.android.com/studio/build/building-cmdline
+3. To find out how to add a dependency, please follow the link below:
+<br/>https://developer.android.com/studio/build/dependencies
 
-## #3.3. Setup sift node(s)
-### Sift repository
-1. Copy the sift-android repository URL - https://github.com/engeniousio/sift-android
-2. Copy git URL of the project, open Android Studio click - File -> New -> Project from version control -> paste URL - Clone
-### Setup build
-1. Make sure you point to "production" default branch
-2. Open Terminal -> launch command `./gradlew installDist`
-3. Now you should have a new file sift in your_project/runner/build/install/sift/bin/sift
-4. Please copy setup config from bellow to config.json file
-### Setup config
+
+## **Setup build of autotests apk**
+1. All android test must rune with **Rule ScreenshotOnFailureRule** - `import io.engenious.sift.ondevice.ScreenshotOnFailureRule`
+2. To find out how to add a rule to the android test, please follow the link below: <br/>https://developer.android.com/training/testing/instrumented-tests/androidx-test-libraries/rules
+
+
+## **Build apk files app and  autotests:**
+1. To create debug apk you need to open _Terminal_ and launch command `./gradlew assembleDebug`
+<br/>Alternatively, you may use the Gradle section in Andriod Studio to run further commands as _assembleDebug/assembleAndroidTest/_ and others according to the workflow.
+2. After this is done, find apk under _/your_project/app/build/outputs/apk/debug/_
+3. Next create android test apk: open _Terminal_ and launch command `./gradlew assembleAndroidTest`
+4. After the task is done, find apk under _/your_project/app/build/outputs/apk/androidTest/_
+5. To learn how to create apk from the command line, please follow the link below:
+<br/>https://developer.android.com/studio/build/building-cmdline
+
+
+Alternatively, we can run tasks from the _Run Anything_ window. In the **Gradle** tool window, on the toolbar, click **Execute Gradle Task**. In the _Run Anything_ window, start typing the task name you want to execute. 
+
+# [**Setup sift node(s)**](https://www.youtube.com/watch?v=MkyCop47q38&list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw&index=3)
+
+
+## **Sift repository**
+1. First, copy the _sift-android_ repository URL: 
+<br/>https://github.com/engeniousio/sift-android
+2. Copy the git URL of the project, open _Android Studio_ and click - _File -> New -> Project_ from version control -> paste URL - **Clone**
+
+
+## **Setup build**
+1. Make sure you point to the "production" default branch
+2. Open _Terminal_ -> launch command `./gradlew installDist`
+3. Now you should have a new file **SIFT** in _your_project/runner/build/install/sift/bin/sift_
+4. Please copy the setup config below to **config.json** file
+
+
+## **Setup config**
 Create JSON file - config.json. Example of setup config.json:
 ```JSON5
 {
@@ -71,8 +105,8 @@ Create JSON file - config.json. Example of setup config.json:
      "port": 22,
      "deploymentPath": "",
      "UDID": {
-       "devices": ["A1NGAR1831200241"],
-       "simulators": []
+       "devices": ["device ID"],
+       "simulators": ["simulator ID"]
      },
      "androidSdkPath": "/Users/user/Library/Android/sdk",
      "environmentVariables": {},
@@ -89,13 +123,17 @@ Create JSON file - config.json. Example of setup config.json:
    }
  ],
  "tests": [
-    "io.test.app/DemoTests#demoInClass"
+    "io.test.app.package/TestsClass#testNameInClass"
  ]
 }
 ```
-### Parameters of sift<br/>
 
-#### 1. Scope of Sift<br/>
+
+## **Parameters of sift**
+
+
+### **1. Scope of Sift**
+
 
 Field | Description |
 --- | --- |
@@ -108,9 +146,10 @@ testsExecutionTimeout | max test timeout |
 reportTitle | Local HTML report title |
 reportSubtitle | Local HTML report subtitle, optional |
 nodes | array of nodes with connected devices |
-tests | identifiers of tests to be included in a test run (use 'sift config list -c config.json' to list test identifiers) |
+tests | identifiers of tests to be included in a test run. Example - `"io.test.app/TestsClass#testNameInClass"` (We can use the command **`sift config list -c config.json`** to list test identifiers, describe in #4.2) |
 
-#### 2. Scope of tests<br/>
+### **2. Scope of tests**
+
 
 Field | Description |
 --- | --- |
@@ -121,74 +160,93 @@ io.test.app | Package classes with android tests |
 io.test.app/* | All tests from Classes in Package |
 io.test.app/DemoTests#* | All tests from one Class |
 
-#### 3. Scope of nodes(devices/emulators)<br/>
+### **3. Scope of nodes(devices/emulators)**
+
 
 Field | Description |
 --- | --- |
-name | Package classes with android tests |
-host | Class name with tests |
-port | Test name in Class |
-deploymentPath | All tests from apk |
-UDID | All tests from Classes in Package |
-androidSdkPath | All tests from one Class |
+name | Node name, default |
+host | Node IP address, Localhost has always the IP address 127.0.0.1. For remote nodes use the ip address of the remote machine |
+port | Node port, 22 - for SSH connection |
+deploymentPath | Path where all necessary stuff will be stored on the node  Sift creates copies of test runners on every node and keeps and uses them from this folder |
+UDID | UIIDs of devices and emulators, can be null |
+androidSdkPath | Path where Android SDK stored |
 environmentVariables | additional JUnitRunner parameters passed to tests https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner |
 authorization | authorization used for connecting Orchestrator to nodes(Optional in local mode) |
 
-#### 4. Scope of authorization(Optional in local mode)<br/>
+### **4. Scope of authorization(Optional in local mode)**
+
 
 Field | Description |
 --- | --- |
 type | Type of network authorization with node. This is enum can have this options: <br/>'0' - PrivateKey, <br/>'1' - PrivateKeyComplex(not implemented yet), <br/>'2' - Password(not implemented yet), <br/>'3' - Agent(not implemented yet) |
 data | Data of authorization(Path to SSH path to SSH key/certificate, SSH password, SSH passphrase, name of device(user)) |
 
-## #3.4. Setup test nodes
 
-To run SIFT, you need at least one connected device or emulator. All devices or emulators that you enter in the config file(serial ids) must be online.
+# [**Setup test nodes**](https://www.youtube.com/watch?v=J5cNlkXiZn0&list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw&index=4)
 
-### How to add emulator to SDK
-To add and run Android Virtual Device (AVD) in Android Studio - 
-https://developer.android.com/studio/run/managing-avds
 
-### How to add device to SDK
-To connect real devices to Android Studio - https://developer.android.com/studio/run/device
+To run SIFT, you need at least one connected device or emulator. All devices or emulators you enter in the config file(serial ids) must be online.
+
+
+## **How to add emulator to SDK**
+
+
+To add and run Android Virtual Device (AVD) in Android Studio, please follow the link below:
+<br/>https://developer.android.com/studio/run/managing-avds
+
+
+## **How to add device to SDK**
+
+
+To connect real devices to Android Studio, follow the link below: 
+<br/>https://developer.android.com/studio/run/device
 
 Collect and set device/emulator ids - From AndroidStudio Terminal run command `./gradlew adb devices`.
 
-### For remote nodes you need to set up SSH key:
-1. Username: Name of machine. For Mac /Users/user_name/ where user_name is machine username.
-1. Path to private key: Your SIFT machine is going to connect to node via ssh. Please provide the absolute path on the SIFT machine to a valid ssh private key which will be used for establishing a connection. By default it's located in /Users/user_name/.ssh/id_rsa where user_name is your machine username.
-1. Check SSH exist - https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys
-1. Generate SSH if need - https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+
+## **For remote nodes you need to set up SSH key:**
 
 
-# #4. Workflow
+1. Username: Name of the machine. For Mac /Users/user_name/ where user_name is the machine username.
+1. Path to private key: Your SIFT machine will connect to the node via ssh. Please provide the absolute path on the SIFT machine to a valid ssh private key which will be used for establishing a connection. By default, it's located in _/Users/user_name/.ssh/id_rsa_, where **user_name** is your machine username.
+1. Check SSH exist:
+<br/>https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys
+1. Generate SSH if needed following these instructions:
+<br/>https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
 
 
-## #4.1. Environment readiness
-
-Please check that all Pre-requirements (#3) are met
+# [**Run The Tests**](https://www.youtube.com/watch?v=eQqrkGd0QQg&list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw&index=5)
 
 
-## #4.2. How to run tests
+First, you need to assure that all the requirements from previous sections are met.
 
 SIFT can run two commands in local mode:
 
-### Print all tests from the test APK
+
+## **Print all tests from the test APK**
+
+
 1. Run command from Terminal: `sift config list -c config.json`
-1. To call commands, you need to enter the full path to sift file and to config file from where now. E.g. if you in your_project folder runner/build/install/sift/bin/sift config run -c configs_folder/config.json
-1. Result - list of tests names in logs. Result will be e.g.:
-io.package.app.screentests/SomeTestsClass#testName1 io.package.app.screentests/SomeTestsClass#testName2
+1. To call commands, you need to enter the full path to SIFT file and to the config file from where now. E.g., if you are in _your_project_ folder: _runner/build/install/sift/bin/sift config run -c configs_folder/config.json_
+1. Result - list of test names in logs. Results will be, e.g., 
+<br/>_io.package.app.screentests/SomeTestsClass#testName1_ 
+<br/>_io.package.app.screentests/SomeTestsClass#testName2_
 
 
-### Run tests
+## **Run tests**
+
+
 1. Run command from Terminal: `sift config run -c config.json`
 1. To call commands, you need to enter the full path to sift file and to config file from where now. E.g. if you in your_project folder runner/build/install/sift/bin/sift config run -c configs_folder/config.json
-1. Results will be collected in outputDirectoryPath from config file
+1. Results will be collected in _outputDirectoryPath_ from **config file**
 
 
-## #4.3. Test results
+# [**View Results**](https://www.youtube.com/watch?v=NRBalBHud48&list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw&index=6)
 
-Results of tests run will be collected in outputDirectoryPath from the config file of Sift.
+
+Results of tests run will be collected in outputDirectoryPath from the config file of SIFT.
+
 
 Field | Description |
 --- | --- |
