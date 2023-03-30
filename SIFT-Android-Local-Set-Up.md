@@ -187,6 +187,7 @@ data | Data of authorization(Path to SSH path to SSH key/certificate, SSH passwo
 # [**Setup test nodes**](https://www.youtube.com/watch?v=J5cNlkXiZn0&list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw&index=4)
 
 [Watch video tutorial](https://youtu.be/J5cNlkXiZn0)
+
 To run SIFT, you need at least one connected device or emulator. All devices or emulators you enter in the config file(serial ids) must be online.
 
 
@@ -220,6 +221,7 @@ Collect and set device/emulator ids - From AndroidStudio Terminal run command `.
 # [**Run The Tests**](https://www.youtube.com/watch?v=eQqrkGd0QQg&list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw&index=5)
 
 [Watch video tutorial](https://youtu.be/eQqrkGd0QQg)
+
 First, you need to assure that all the requirements from previous sections are met.
 
 SIFT can run two commands in local mode:
@@ -246,6 +248,7 @@ SIFT can run two commands in local mode:
 # [**View Results**](https://www.youtube.com/watch?v=NRBalBHud48&list=PL0NKQzzeSJhb09SN6eBb7UNA-EM0XjYTw&index=6)
 
 [Watch video tutorial](https://youtu.be/NRBalBHud48)
+
 Results of tests run will be collected in outputDirectoryPath from the config file of SIFT.
 
 
